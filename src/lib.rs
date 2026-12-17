@@ -65,6 +65,10 @@ pub const MEDIA_REQUEST_IOC_REINIT: libc::c_ulong = _IO(b'|', 0x81);
 
 /// Set one or more V4L2 extended controls.
 pub const VIDIOC_S_EXT_CTRLS: libc::c_ulong = _IOWR(b'V', 72, size_of::<v4l2_ext_controls>());
+/// Get the active V4L2 queue format.
+pub const VIDIOC_G_FMT: libc::c_ulong = _IOWR(b'V', 4, size_of::<v4l2_format>());
+/// Set the active V4L2 queue format.
+pub const VIDIOC_S_FMT: libc::c_ulong = _IOWR(b'V', 5, size_of::<v4l2_format>());
 
 ///
 /// Appeared in 4.19.0.
