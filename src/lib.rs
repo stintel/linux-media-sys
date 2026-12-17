@@ -63,6 +63,9 @@ pub const MEDIA_IOC_REQUEST_ALLOC: libc::c_ulong = _IOR(b'|', 0x05, size_of::<li
 pub const MEDIA_REQUEST_IOC_QUEUE: libc::c_ulong = _IO(b'|', 0x80);
 pub const MEDIA_REQUEST_IOC_REINIT: libc::c_ulong = _IO(b'|', 0x81);
 
+/// Set one or more V4L2 extended controls.
+pub const VIDIOC_S_EXT_CTRLS: libc::c_ulong = _IOWR(b'V', 72, size_of::<v4l2_ext_controls>());
+
 ///
 /// Appeared in 4.19.0.
 ///
@@ -70,7 +73,7 @@ pub const MEDIA_REQUEST_IOC_REINIT: libc::c_ulong = _IO(b'|', 0x81);
 /// struct media_device_info.
 ///
 pub const fn MEDIA_V2_ENTITY_HAS_FLAGS(media_version: u64) -> bool {
-    return media_version >= ((4u64 << 16) | (19u64 << 8) | 0u64);
+    media_version >= ((4u64 << 16) | (19u64 << 8))
 }
 
 ///
@@ -80,5 +83,5 @@ pub const fn MEDIA_V2_ENTITY_HAS_FLAGS(media_version: u64) -> bool {
 /// struct media_device_info.
 ///
 pub const fn MEDIA_V2_PAD_HAS_INDEX(media_version: u64) -> bool {
-    return media_version >= ((4u64 << 16) | (19u64 << 8) | 0u64);
+    media_version >= ((4u64 << 16) | (19u64 << 8))
 }
